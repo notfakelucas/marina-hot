@@ -1,0 +1,7 @@
+api.pushinpay.com.br
+get.geojs.io
+player.mediadelivery.net
+produto.comunidadeecom.com
+seusite.com
+typebot-minio.gxdght.easypanel.host
+typebotemplates.site

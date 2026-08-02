@@ -1,0 +1,1 @@
+{"messages":[],"clientSideActions":[{"type":"httpRequestToExecute","httpRequestToExecute":{"url":"https://api.pushinpay.com.br/api/transactions/","headers":{"Authorization":"Bearer [REDACTED-LIVE-PUSHINPAY-TOKEN]","Accept":"application/json","Content-Type":"application/json"},"method":"GET"},"expectsDedicatedReply":true}],"logs":[]}

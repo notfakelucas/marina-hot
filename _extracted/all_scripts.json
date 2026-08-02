@@ -1,0 +1,68 @@
+[
+  {
+    "content": "var script = document.createElement('script');\nscript.src = \"https://produto.comunidadeecom.com/chatecom_script_tema_whatsapp.js\";\ndocument.getElementsByTagName('head')[0].appendChild(script);\nscript.onload = function() {\n  criarBarra(\n    viv61ffslhmirjrojy6lc6pab,\n    vtjch0odnwrsdhu2rpukcpk2k,\n    vd7wy5qpnr4imld4b3v8hh0oy,\n    vi6o3xs2pkaxp4y7uex0hf2tg,\n    vi8hg46lxsx62zqeem6wjty6e,\n    vfnbzji2r90xkn9syj9gujoku\n  );\n};",
+    "args": [
+      {
+        "id": "viv61ffslhmirjrojy6lc6pab",
+        "value": "Mari Oliveira"
+      },
+      {
+        "id": "vtjch0odnwrsdhu2rpukcpk2k",
+        "value": "https://typebot-minio.gxdght.easypanel.host/typebot/public/workspaces/cmneyra830000mc1bj7u2blz1/typebots/he4szchqba25yiaypryy4iwi/blocks/cuae0wqlihuenlo77xtay29d?v=1780110344459"
+      },
+      {
+        "id": "vd7wy5qpnr4imld4b3v8hh0oy",
+        "value": "#"
+      },
+      {
+        "id": "vi6o3xs2pkaxp4y7uex0hf2tg",
+        "value": "#"
+      },
+      {
+        "id": "vi8hg46lxsx62zqeem6wjty6e",
+        "value": "Esta é uma conta comercial e não recebe ligações"
+      },
+      {
+        "id": "vfnbzji2r90xkn9syj9gujoku",
+        "value": "on"
+      }
+    ]
+  },
+  {
+    "content": "var script = document.createElement('script');\nscript.src = \"https://produto.comunidadeecom.com/chatecom_script_tema_whatsapp.js\";\ndocument.getElementsByTagName('head')[0].appendChild(script);\nscript.onload = function() {\n  criarBarra(\n    viv61ffslhmirjrojy6lc6pab,\n    vtjch0odnwrsdhu2rpukcpk2k,\n    vd7wy5qpnr4imld4b3v8hh0oy,\n    vi6o3xs2pkaxp4y7uex0hf2tg,\n    vi8hg46lxsx62zqeem6wjty6e,\n    vfnbzji2r90xkn9syj9gujoku\n  );\n};",
+    "args": [
+      {
+        "id": "viv61ffslhmirjrojy6lc6pab",
+        "value": "Mari Oliveira"
+      },
+      {
+        "id": "vtjch0odnwrsdhu2rpukcpk2k",
+        "value": "https://typebot-minio.gxdght.easypanel.host/typebot/public/workspaces/cmneyra830000mc1bj7u2blz1/typebots/he4szchqba25yiaypryy4iwi/blocks/cuae0wqlihuenlo77xtay29d?v=1780110344459"
+      },
+      {
+        "id": "vd7wy5qpnr4imld4b3v8hh0oy",
+        "value": "#"
+      },
+      {
+        "id": "vi6o3xs2pkaxp4y7uex0hf2tg",
+        "value": "#"
+      },
+      {
+        "id": "vi8hg46lxsx62zqeem6wjty6e",
+        "value": "Esta é uma conta comercial e não recebe ligações"
+      },
+      {
+        "id": "vfnbzji2r90xkn9syj9gujoku",
+        "value": "on"
+      }
+    ]
+  },
+  {
+    "content": "await navigator.clipboard.writeText(vga78qjnt20x2f5fw7dz83qor);",
+    "args": [
+      {
+        "id": "vga78qjnt20x2f5fw7dz83qor"
+      }
+    ]
+  }
+]

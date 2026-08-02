@@ -1,0 +1,36 @@
+[
+  {
+    "url": "https://api.pushinpay.com.br/api/pix/cashIn",
+    "headers": {
+      "Authorization": "Bearer [REDACTED-LIVE-PUSHINPAY-TOKEN]",
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "value": 15000,
+      "webhook_url": "https://seusite.com/webhook",
+      "utms": {
+        "utm_source": "{\"ip\":\"189.6.0.1\",\"country\":\"Brazil\",\"country_code\":\"BR\",\"region\":\"Sao Paulo\",\"city\":\"Sao Paulo\",\"latitude\":-23.5,\"longitude\":-46.6,\"timezone\":\"America/Sao_Paulo\",\"organization\":\"Telefonica\",\"asn\":26599,\"accuracy\":5,\"area_code\":\"0\"}",
+        "utm_campaign": "{\"ip\":\"189.6.0.1\",\"country\":\"Brazil\",\"country_code\":\"BR\",\"region\":\"Sao Paulo\",\"city\":\"Sao Paulo\",\"latitude\":-23.5,\"longitude\":-46.6,\"timezone\":\"America/Sao_Paulo\",\"organization\":\"Telefonica\",\"asn\":26599,\"accuracy\":5,\"area_code\":\"0\"}",
+        "utm_medium": "{\"ip\":\"189.6.0.1\",\"country\":\"Brazil\",\"country_code\":\"BR\",\"region\":\"Sao Paulo\",\"city\":\"Sao Paulo\",\"latitude\":-23.5,\"longitude\":-46.6,\"timezone\":\"America/Sao_Paulo\",\"organization\":\"Telefonica\",\"asn\":26599,\"accuracy\":5,\"area_code\":\"0\"}",
+        "utm_content": "{\"ip\":\"189.6.0.1\",\"country\":\"Brazil\",\"country_code\":\"BR\",\"region\":\"Sao Paulo\",\"city\":\"Sao Paulo\",\"latitude\":-23.5,\"longitude\":-46.6,\"timezone\":\"America/Sao_Paulo\",\"organization\":\"Telefonica\",\"asn\":26599,\"accuracy\":5,\"area_code\":\"0\"}",
+        "utm_term": "{\"ip\":\"189.6.0.1\",\"country\":\"Brazil\",\"country_code\":\"BR\",\"region\":\"Sao Paulo\",\"city\":\"Sao Paulo\",\"latitude\":-23.5,\"longitude\":-46.6,\"timezone\":\"America/Sao_Paulo\",\"organization\":\"Telefonica\",\"asn\":26599,\"accuracy\":5,\"area_code\":\"0\"}",
+        "utm_product": "Caiu no Funil"
+      }
+    },
+    "method": "POST"
+  },
+  {
+    "url": "https://api.pushinpay.com.br/api/transactions/",
+    "headers": {
+      "Authorization": "Bearer [REDACTED-LIVE-PUSHINPAY-TOKEN]",
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "method": "GET"
+  },
+  {
+    "url": "https://get.geojs.io/v1/ip/geo.json",
+    "method": "GET"
+  }
+]

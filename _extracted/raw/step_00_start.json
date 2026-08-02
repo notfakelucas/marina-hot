@@ -1,0 +1,13 @@
+{"sessionId":"t52skotwnjcpzv08pbhc3ma8","resultId":"vadrpxoom1t1o71ms7f7d7io","typebot":{"id":"he4szchqba25yiaypryy4iwi","version":"6","theme":{"general":{"font":"Open Sans","background":{"type":"Image","content":"https://typebotemplates.site/br/dist/img/background.png"}},"chat":{"container":{"maxWidth":"100%","maxHeight":"100%","backgroundColor":"transparent","color":"#303235","border":{"thickness":0}},"hostAvatar":{"isEnabled":true,"url":"https://typebot-minio.gxdght.easypanel.host/typebot/public/workspaces/cmneyra830000mc1bj7u2blz1/typebots/he4szchqba25yiaypryy4iwi/blocks/cuae0wqlihuenlo77xtay29d?v=1777755119973"},"guestAvatar":{"isEnabled":false},"hostBubbles":{"backgroundColor":"#ffffff","color":"#303235","border":{"thickness":0,"roundeness":"none"}},"guestBubbles":{"backgroundColor":"#e1ffc7","color":"#00000"},"buttons":{"backgroundColor":"#128C7E","color":"#FFFFFF"},"inputs":{"backgroundColor":"#FFFFFF","color":"#000000","placeholderColor":"#28292a"},"roundness":"large"}},"settings":{"general":{"isBrandingEnabled":false,"isHideQueryParamsEnabled":false},"typingEmulation":{"enabled":true,"speed":300,"maxDelay":1.5,"isDisabledOnFirstMessage":true}},"publishedAt":"2026-05-30T22:30:07.650Z"},"messages":[],"clientSideActions":[{"type":"startPropsToInject","startPropsToInject":{"pixelIds":["971122128961561","971122128961561"],"gtmId":""}},{"type":"scriptToExecute","scriptToExecute":{"content":"var script = document.createElement('script');
+script.src = \"https://produto.comunidadeecom.com/chatecom_script_tema_whatsapp.js\";
+document.getElementsByTagName('head')[0].appendChild(script);
+script.onload = function() {
+  criarBarra(
+    viv61ffslhmirjrojy6lc6pab,
+    vtjch0odnwrsdhu2rpukcpk2k,
+    vd7wy5qpnr4imld4b3v8hh0oy,
+    vi6o3xs2pkaxp4y7uex0hf2tg,
+    vi8hg46lxsx62zqeem6wjty6e,
+    vfnbzji2r90xkn9syj9gujoku
+  );
+};","args":[{"id":"viv61ffslhmirjrojy6lc6pab","value":"Mari Oliveira"},{"id":"vtjch0odnwrsdhu2rpukcpk2k","value":"https://typebot-minio.gxdght.easypanel.host/typebot/public/workspaces/cmneyra830000mc1bj7u2blz1/typebots/he4szchqba25yiaypryy4iwi/blocks/cuae0wqlihuenlo77xtay29d?v=1780110344459"},{"id":"vd7wy5qpnr4imld4b3v8hh0oy","value":"#"},{"id":"vi6o3xs2pkaxp4y7uex0hf2tg","value":"#"},{"id":"vi8hg46lxsx62zqeem6wjty6e","value":"Esta é uma conta comercial e não recebe ligações"},{"id":"vfnbzji2r90xkn9syj9gujoku","value":"on"}]}},{"type":"httpRequestToExecute","httpRequestToExecute":{"url":"https://get.geojs.io/v1/ip/geo.json","method":"GET"},"expectsDedicatedReply":true}]}

@@ -1,0 +1,175 @@
+[
+  {
+    "id": "akfe6tm4zahqq33ocov0xuwu",
+    "outgoingEdgeId": "x5ylpwm516glsqho7vds2h87",
+    "type": "text input",
+    "options": {
+      "labels": {
+        "placeholder": "Digite.....",
+        "button": "Enviar"
+      },
+      "variableId": "vbukrrx3voqh0or045d641ld0"
+    },
+    "prefilledValue": "teste"
+  },
+  {
+    "id": "xxivhyh6jmissvkvje3v1obi",
+    "outgoingEdgeId": "qheniasqysn6irk210bj30yx",
+    "type": "text input",
+    "options": {
+      "labels": {
+        "placeholder": "Digite sua mensagem....",
+        "button": "Enviar"
+      },
+      "audioClip": {
+        "isEnabled": false
+      },
+      "attachments": {
+        "isEnabled": false
+      }
+    }
+  },
+  {
+    "id": "u5gqy9vjpuh1oki0qkw6wxt9",
+    "type": "text input",
+    "options": {
+      "labels": {
+        "placeholder": "Digite...",
+        "button": "Enviar"
+      }
+    }
+  },
+  {
+    "id": "wk69agl9pfvdz737s6e4imvo",
+    "type": "text input",
+    "options": {
+      "labels": {
+        "placeholder": "Digite...",
+        "button": "Enviar"
+      }
+    }
+  },
+  {
+    "id": "vgpnoe3v1tvlkh8l2gozwc6m",
+    "type": "text input",
+    "options": {
+      "labels": {
+        "placeholder": "Digite...",
+        "button": "Enviar"
+      },
+      "isLong": false
+    }
+  },
+  {
+    "id": "vararnio6nkmv7l0txot224f",
+    "outgoingEdgeId": "fdb4r4mnxzzjml1khcqqjon9",
+    "type": "text input",
+    "options": {
+      "labels": {
+        "placeholder": "Digite....",
+        "button": "Enviar"
+      }
+    }
+  },
+  {
+    "id": "g3cqwbxp8hqhap7iot6yz9wb",
+    "outgoingEdgeId": "qgqkgkjdxvvddxdewn6gx7pu",
+    "type": "text input",
+    "options": {
+      "labels": {
+        "placeholder": "Digite...",
+        "button": "Enviar"
+      }
+    }
+  },
+  {
+    "id": "q008g3sf6ejmpsp0h2ozm22o",
+    "outgoingEdgeId": "bs8u344axp2gfa8b5x10xx8s",
+    "type": "text input",
+    "options": {
+      "labels": {
+        "placeholder": "Digite...",
+        "button": "Enviar"
+      }
+    }
+  },
+  {
+    "id": "a3u8uvyyhcfxogm1lueyplky",
+    "type": "text input",
+    "options": {
+      "labels": {
+        "placeholder": "Digite...",
+        "button": "Enviar"
+      }
+    }
+  },
+  {
+    "id": "ds97n4aslpf1kpfe1k6wtczy",
+    "outgoingEdgeId": "a9p3mn257ckvt7p5mt9prymf",
+    "type": "text input",
+    "options": {
+      "labels": {
+        "placeholder": "Digite...",
+        "button": "Enviar"
+      }
+    }
+  },
+  {
+    "id": "ec7pvwx357xfx45oydth4l4l",
+    "outgoingEdgeId": "zxwnz7tk2auetd9we7su8u1n",
+    "type": "text input",
+    "options": {
+      "labels": {
+        "placeholder": "Digite....",
+        "button": "Enviar"
+      }
+    }
+  },
+  {
+    "id": "hjn8j3vrpymjipnom7ck210j",
+    "outgoingEdgeId": "hbz65aefhqnsl7m1je8z8k8m",
+    "type": "text input",
+    "options": {
+      "labels": {
+        "placeholder": "DIGITE O VALOR"
+      },
+      "variableId": "vbukrrx3voqh0or045d641ld0"
+    }
+  },
+  {
+    "id": "mlhdlr8ika7rrj5i37h86hi5",
+    "type": "choice input",
+    "items": [
+      {
+        "id": "f2n12jw6wy1adwq0tjllrnt5",
+        "outgoingEdgeId": "c105pi8okvnsinp75ighzral",
+        "content": "COPIAR A CHAVE PIX"
+      }
+    ]
+  },
+  {
+    "id": "z85jm15nxib5csjimww3vwwb",
+    "outgoingEdgeId": "dow8h9b1niu7dnlsxdkh1at8",
+    "type": "text input",
+    "options": {
+      "labels": {
+        "placeholder": "Enviar mensagem",
+        "button": "Enviar"
+      },
+      "variableId": "vucuv1gc66dso5x1xshyrccjc"
+    }
+  },
+  {
+    "id": "ci4ob6lbwqqt0fsvi0stxlco",
+    "outgoingEdgeId": "x6fwvf2wa0s239hq4z1wuocg",
+    "type": "text input",
+    "options": {
+      "labels": {
+        "placeholder": "Digite.....",
+        "button": "Enviar"
+      },
+      "variableId": "vucuv1gc66dso5x1xshyrccjc"
+    },
+    "prefilledValue": "São Paulo"
+  }
+]

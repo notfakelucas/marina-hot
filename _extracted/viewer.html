@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Viewer — extração marina</title>
+<style>
+  :root {
+    --wa-green:#128C7E; --wa-green-dark:#0e6b60;
+    --bubble-bot:#ffffff; --bubble-user:#e1ffc7;
+    --page-bg:#e5ddd5; --text:#111b21; --meta:#667781;
+  }
+  html,body{margin:0;padding:0;background:var(--page-bg);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--text)}
+  header{position:sticky;top:0;background:var(--wa-green-dark);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 3px rgba(0,0,0,.2);z-index:10}
+  header img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+  header h1{margin:0;font-size:15px;font-weight:600}
+  header .sub{font-size:12px;opacity:.85}
+  nav{background:#f6f6f6;padding:8px 14px;display:flex;gap:12px;flex-wrap:wrap;font-size:13px;border-bottom:1px solid #ddd}
+  nav a{color:var(--wa-green-dark);text-decoration:none;font-weight:500}
+  nav a:hover{text-decoration:underline}
+  main{max-width:720px;margin:0 auto;padding:16px 12px 40px}
+  .banner{background:#fff3cd;border:1px solid #ffe08a;border-radius:6px;padding:12px 14px;margin-bottom:16px;font-size:13px;color:#664d03}
+  .banner b{color:#7a3d00}
+  section{background:transparent;margin-bottom:18px}
+  section h2{font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--meta);margin:22px 0 8px;font-weight:600}
+  .bubble{background:var(--bubble-bot);padding:8px 12px;border-radius:8px;margin:4px 0;max-width:80%;box-shadow:0 1px .5px rgba(0,0,0,.13);word-wrap:break-word;white-space:pre-wrap;position:relative}
+  .bubble.user{background:var(--bubble-user);margin-left:auto}
+  .bubble .idx{position:absolute;top:-8px;left:8px;background:var(--meta);color:#fff;font-size:10px;padding:1px 5px;border-radius:8px;font-weight:600}
+  .bubble.media{padding:4px;background:#fff}
+  .bubble.media img, .bubble.media video, .bubble.media audio{max-width:100%;border-radius:6px;display:block}
+  .bubble.media .cap{padding:6px 8px;color:var(--meta);font-size:12px}
+  .prompt{display:block;background:#fef7d0;border-left:3px solid #d4a017;padding:8px 12px;margin:8px 0;font-size:13px;color:#5c4a00;border-radius:4px}
+  .prompt code{background:rgba(0,0,0,.08);padding:1px 5px;border-radius:3px;font-size:12px}
+  .action{display:block;background:#f0f0f0;border-left:3px solid #999;padding:8px 12px;margin:8px 0;font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#333;border-radius:4px;overflow-x:auto}
+  .action b{color:#000}
+  .tag{display:inline-block;background:var(--wa-green);color:#fff;font-size:10px;padding:1px 6px;border-radius:8px;margin-right:5px;text-transform:uppercase;font-weight:600}
+  .footer-links{margin-top:24px;padding-top:14px;border-top:1px solid #ccc;font-size:13px;color:var(--meta)}
+  .footer-links a{color:var(--wa-green-dark)}
+  details{background:#fff;border:1px solid #ddd;border-radius:6px;padding:8px 12px;margin:12px 0;font-size:13px}
+  details summary{cursor:pointer;font-weight:600;color:var(--wa-green-dark)}
+  details pre{overflow-x:auto;font-size:12px;background:#f8f8f8;padding:8px;border-radius:4px;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <img src="media/branding/host_avatar.jpg" alt="avatar" onerror="this.style.display='none'"/>
+  <div>
+    <h1>Marina Oliveira Bate Papo <span class="tag">Viewer local</span></h1>
+    <div class="sub">Snapshot 2026-05-31 · extração de <code>batepapomarinaoliveira.site/marina</code></div>
+  </div>
+</header>
+<nav>
+  <a href="#chat">Fluxo do chat</a>
+  <a href="#imagens">Imagens</a>
+  <a href="#audios">Áudios</a>
+  <a href="#videos">Vídeos</a>
+  <a href="#requests">HTTP / Scripts</a>
+  <a href="RELATORIO.md">Relatório completo</a>
+  <a href="/">Diretório</a>
+</nav>
+<main>
+
+<div class="banner">
+  <b>⚠️ Viewer local, sem backend.</b> Mostra o que foi extraído em ordem, com bolhas simulando o WhatsApp do site original. Nada aqui está publicado — servidor roda em <code>127.0.0.1</code>.
+</div>
+
+<section id="chat">
+  <h2>Fluxo capturado — na ordem em que o bot envia</h2>
+  <div id="thread"><em>carregando…</em></div>
+</section>
+
+<section id="imagens">
+  <h2>Imagens (<span id="img-count">?</span>)</h2>
+  <div id="gallery" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px"></div>
+</section>
+
+<section id="audios">
+  <h2>Áudios (<span id="aud-count">?</span>)</h2>
+  <div id="audios-list"></div>
+</section>
+
+<section id="videos">
+  <h2>Vídeos — embeds BunnyCDN</h2>
+  <div id="videos-list">
+    <div class="bubble media">
+      <iframe src="https://player.mediadelivery.net/embed/630326/4670c855-4916-4a6e-8c36-4a1e2a6052e8" width="100%" height="240" allow="autoplay;fullscreen" style="border:0;border-radius:6px"></iframe>
+      <div class="cap">4670c855-4916-4a6e-8c36-4a1e2a6052e8</div>
+    </div>
+    <div class="bubble media">
+      <iframe src="https://player.mediadelivery.net/embed/630326/8403fd4f-1ca1-4bca-9cbf-877060e0a97d" width="100%" height="240" allow="autoplay;fullscreen" style="border:0;border-radius:6px"></iframe>
+      <div class="cap">8403fd4f-1ca1-4bca-9cbf-877060e0a97d</div>
+    </div>
+    <div class="bubble media">
+      <iframe src="https://player.mediadelivery.net/embed/630326/b2c172ad-4e23-4152-b6b0-0ff4556b93a8" width="100%" height="240" allow="autoplay;fullscreen" style="border:0;border-radius:6px"></iframe>
+      <div class="cap">b2c172ad-4e23-4152-b6b0-0ff4556b93a8</div>
+    </div>
+  </div>
+</section>
+
+<section id="requests">
+  <h2>Scripts injetados & HTTP calls do servidor</h2>
+  <details><summary>Facebook Pixel</summary><pre>ID: 971122128961561</pre></details>
+  <details><summary>Script topbar WhatsApp (produto.comunidadeecom.com)</summary><pre id="pre-script"></pre></details>
+  <details open><summary>PushinPay — POST /api/pix/cashIn</summary><pre id="pre-pix"></pre></details>
+  <details><summary>GeoJS lookup</summary><pre>GET https://get.geojs.io/v1/ip/geo.json</pre></details>
+</section>
+
+<div class="footer-links">
+  Diretórios brutos:
+  <a href="flow_dumps/">flow_dumps/</a> ·
+  <a href="media/">media/</a> ·
+  <a href="next_static/">next_static/</a> ·
+  <a href="raw/">raw/</a>
+</div>
+
+</main>
+
+<script>
+// Escape helper
+function esc(s){return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+
+// Render chat thread from all_messages.json + input info
+async function loadChat(){
+  const thread = document.getElementById('thread');
+  try {
+    const msgs = await fetch('all_messages.json').then(r=>r.json());
+    const inputs = await fetch('all_inputs.json').then(r=>r.json());
+    const inputById = {};
+    inputs.forEach(i=>{ if(i.id) inputById[i.id]=i; });
+    thread.innerHTML='';
+    // Read the transcript (already in order) — we'll use flow_dumps order via a summary
+    // Simpler: iterate messages, group inputs after
+    const seenIds = new Set();
+    msgs.forEach((m,i)=>{
+      if(seenIds.has(m.id)) return; seenIds.add(m.id);
+      thread.appendChild(renderMessage(m,i+1));
+    });
+    // append inputs table
+    const inputBox = document.createElement('div');
+    inputBox.innerHTML = `<h2 style="margin-top:24px">Prompts de entrada capturados (${inputs.length})</h2>`;
+    inputs.forEach((inp,i)=>{
+      const opts = (inp.options && (inp.options.items || inp.options.labels)) || inp.items || null;
+      let label = inp.type;
+      let extra = '';
+      if (opts && Array.isArray(inp.items)) extra = ' → ' + inp.items.map(x=>`"${esc(x.content||x.title||'')}"`).join(', ');
+      else if (opts && opts.items) extra = ' → ' + opts.items.map(x=>`"${esc(x.content||x.title||'')}"`).join(', ');
+      else if (opts && opts.labels) extra = ' · placeholder: "'+esc(opts.labels.placeholder||'')+'"';
+      const el = document.createElement('span');
+      el.className='prompt';
+      el.innerHTML = `<b>#${i+1}</b> <code>${esc(label)}</code>${esc(extra)}`;
+      inputBox.appendChild(el);
+    });
+    thread.appendChild(inputBox);
+  } catch(e){
+    thread.innerHTML = '<div class="banner">Erro ao carregar: '+esc(e.message)+'</div>';
+  }
+}
+
+function renderMessage(m, idx){
+  const div = document.createElement('div');
+  const c = m.content || {};
+  const type = m.type;
+  if (type === 'text') {
+    div.className = 'bubble';
+    div.innerHTML = `<span class="idx">${idx}</span>${esc(richToText(c))}`;
+  } else if (type === 'image') {
+    div.className = 'bubble media';
+    const url = c.url || '';
+    const local = localForBlock(url);
+    div.innerHTML = `<span class="idx">${idx}</span><img src="${local||url}" alt="" loading="lazy" onerror="this.src='${url}'"/><div class="cap">🖼 ${esc(basename(url))}</div>`;
+  } else if (type === 'audio') {
+    div.className = 'bubble media';
+    const url = c.url || '';
+    const local = localForBlock(url, 'audio');
+    div.innerHTML = `<span class="idx">${idx}</span><audio controls src="${local||url}"></audio><div class="cap">🎤 ${esc(basename(url))}</div>`;
+  } else if (type === 'video') {
+    div.className = 'bubble media';
+    const url = c.url || '';
+    div.innerHTML = `<span class="idx">${idx}</span><iframe src="${url}" width="100%" height="220" allow="autoplay;fullscreen" style="border:0;border-radius:6px"></iframe><div class="cap">🎥 ${esc(basename(url))}</div>`;
+  } else if (type === 'embed') {
+    div.className = 'bubble media';
+    const url = c.url || '';
+    div.innerHTML = `<span class="idx">${idx}</span><iframe src="${url}" width="100%" height="220" allow="autoplay;fullscreen" style="border:0;border-radius:6px"></iframe><div class="cap">🔗 ${esc(url)}</div>`;
+  } else {
+    div.className = 'bubble';
+    div.innerHTML = `<span class="idx">${idx}</span><em>[${esc(type)}]</em> <pre style="font-size:11px;overflow-x:auto">${esc(JSON.stringify(c,null,2))}</pre>`;
+  }
+  return div;
+}
+
+function richToText(content){
+  if (!content) return '';
+  if (content.type !== 'richText') {
+    if (content.url) return '[MEDIA] '+content.url;
+    return JSON.stringify(content).slice(0,200);
+  }
+  const parts=[];
+  function walk(n){
+    if (Array.isArray(n)) { n.forEach(walk); return; }
+    if (!n || typeof n !== 'object') return;
+    if (n.text) parts.push(n.text);
+    if (n.children) walk(n.children);
+  }
+  walk(content.richText || []);
+  return parts.join('');
+}
+
+function basename(url){ return (url||'').split('/').pop().split('?')[0]; }
+
+// Guess local file for a given block URL by scanning known extensions
+function localForBlock(url, kind){
+  const id = basename(url);
+  if (!id) return null;
+  // We know the mapping from earlier extraction — images/*, audio/*.mp3
+  const knownImages = ['by6wop16ff0mi0c75kr9jtvy','e4qt8t4nihrr1pi42rrziu46','ffs6w34ux3og0pq43tb5oaxm','itgpgwei2l2mp6b2eou74xwp','n3k5uienqwujgdr65jvseejs','sleq2qhdvlhq4623tdt0ru4w','ywgq4xl1id8vvcw6vy3hizcl'];
+  const knownAudio  = ['bmr5niafq71gahw33bv58sd9','f4oxamgej9wyr9y15dbsny61','n92zp816d71ty3ban9ybteg7','zwnghybs5brrd6b398utkzqv'];
+  if (knownImages.includes(id)) {
+    // try both png and jpg (n3k5… is jpg)
+    return id === 'n3k5uienqwujgdr65jvseejs' ? `media/images/${id}.jpg` : `media/images/${id}.png`;
+  }
+  if (knownAudio.includes(id)) return `media/audio/${id}.mp3`;
+  return null;
+}
+
+async function loadGallery(){
+  const g = document.getElementById('gallery');
+  const files = [
+    ['media/images/sleq2qhdvlhq4623tdt0ru4w.png','apresentação'],
+    ['media/images/ywgq4xl1id8vvcw6vy3hizcl.png','look 1 (mini shorts)'],
+    ['media/images/by6wop16ff0mi0c75kr9jtvy.png','look 2'],
+    ['media/images/e4qt8t4nihrr1pi42rrziu46.png','prévia 1'],
+    ['media/images/ffs6w34ux3og0pq43tb5oaxm.png','prévia 2'],
+    ['media/images/itgpgwei2l2mp6b2eou74xwp.png','prévia 3'],
+    ['media/images/n3k5uienqwujgdr65jvseejs.jpg','extra jpg'],
+    ['media/branding/host_avatar.jpg','avatar do chat'],
+  ];
+  g.innerHTML = files.map(([u,cap])=>`<a href="${u}" target="_blank" style="text-decoration:none;color:inherit"><div style="background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.1)"><img src="${u}" style="width:100%;aspect-ratio:1;object-fit:cover" loading="lazy"/><div style="padding:4px 6px;font-size:11px;color:#666">${esc(cap)}</div></div></a>`).join('');
+  document.getElementById('img-count').textContent = files.length;
+}
+
+async function loadAudios(){
+  const list = document.getElementById('audios-list');
+  const files = ['bmr5niafq71gahw33bv58sd9','f4oxamgej9wyr9y15dbsny61','n92zp816d71ty3ban9ybteg7','zwnghybs5brrd6b398utkzqv'];
+  list.innerHTML = files.map(f=>`<div class="bubble media" style="max-width:100%"><audio controls src="media/audio/${f}.mp3" style="width:100%"></audio><div class="cap">🎤 ${f}.mp3</div></div>`).join('');
+  document.getElementById('aud-count').textContent = files.length;
+}
+
+async function loadScripts(){
+  try{
+    const scripts = await fetch('all_scripts.json').then(r=>r.json());
+    document.getElementById('pre-script').textContent = (scripts[0] && scripts[0].content) || 'N/A';
+  }catch(e){ document.getElementById('pre-script').textContent='erro: '+e.message; }
+  try{
+    const http = await fetch('all_http_actions.json').then(r=>r.json());
+    const pix = http.find(h=>(h.url||'').includes('pushinpay'));
+    document.getElementById('pre-pix').textContent = JSON.stringify(pix, null, 2);
+  }catch(e){ document.getElementById('pre-pix').textContent='erro: '+e.message; }
+}
+
+loadChat(); loadGallery(); loadAudios(); loadScripts();
+</script>
+</body>
+</html>
